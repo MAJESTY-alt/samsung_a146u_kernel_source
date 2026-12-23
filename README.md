@@ -1,42 +1,35 @@
-############################################################################################################################################
-1. How to Build
-   - get Toolchain
-     get the proper toolchain packages from AOSP or Samsung Open Source or ETC.
+Samsung Galaxy A14 5G (SM-A146U) Kernel Source
 
-     (1) AOSP Kernel
-         https://source.android.com/docs/setup/build/building-kernels
-         $ repo init -u https://android.googlesource.com/kernel/manifest -b common-android14-6.1
-         $ repo sync
+This repository contains the Linux kernel source for the Samsung Galaxy A14 5G (SM-A146U).
 
-     (2) Samsung Open Source
-         https://opensource.samsung.com/uploadSearch?searchValue=toolchain
+Device Information
 
-         copy the following list to the root directory
-         - build/
-         - external/
-         - prebuilts/
-         - tools/
+- Device: Samsung Galaxy A14 5G
+- Model: SM-A146U
+- Kernel version: 6.6-127
+- Architecture: ARM64
 
-   - Set Build Environment and Export Target Config
-      $ cd kernel
-      $ python kernel_device_modules-6.6/scripts/gen_build_config.py
-                                            --kernel-defconfig mediatek-bazel_defconfig
-                                            --kernel-defconfig-overlays "mt6833_overlay.config S96902AA1.config S96902AA1_debug.config"
-                                            --kernel-build-config-overlays ""
-                                            -m user -o ../out/target/product/a14xm/obj/KERNEL_OBJ/build.config
+Repository Structure
 
-      $ export DEVICE_MODULES_DIR="kernel_device_modules-6.6"
-      $ export BUILD_CONFIG="../out/target/product/a14xm/obj/KERNEL_OBJ/build.config"
-      $ export OUT_DIR="../out/target/product/a14xm/obj/KLEAF_OBJ"
-      $ export DIST_DIR="../out/target/product/a14xm/obj/KLEAF_OBJ/dist"
-      $ export DEFCONFIG_OVERLAYS="mt6833_overlay.config S96902AA1.config S96902AA1_debug.config"
-      $ export PROJECT="mgk_64_k66"
-      $ export MODE="user"
+- "kernel/" – Main kernel source
+- "kernel-6.6/" – Kernel source directory
+- "vendor/" – Vendor-specific source files
+- "build_kernel.sh" – Kernel build script
 
-   - To Build
-      $ ./kernel_device_modules-6.6/build.sh
+Building
 
-2. Output Files
-   - Kernel : out/target/product/a14xm/obj/KLEAF_OBJ/dist/kernel_device_modules-6.6/mgk_64_k66_kernel_aarch64.user/Image.gz
-   - Module : out/target/product/a14xm/obj/KLEAF_OBJ/dist/*/*.ko
-############################################################################################################################################
+Build instructions and required dependencies will be documented here.
+
+Disclaimer
+
+This source is provided for development and educational purposes. Use at your own risk.
+
+Credits
+
+- Samsung
+- MediaTek
+- Linux Kernel developers
+
+---
+
+Maintained by MAJESTY.
